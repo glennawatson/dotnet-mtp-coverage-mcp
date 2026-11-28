@@ -26,18 +26,18 @@ jobs:
       sourceSha: ${{ github.sha }}
     steps:
     - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       with:
         stamp-version: false
         dotnet-versions: |
           11.0.x
           10.0.x
     - name: Compute release version
-      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       with:
         bump: ${{ inputs.bump }}
         tag-prefix: ''
@@ -48,7 +48,7 @@ jobs:
       env:
         RELEASE_VERSION: ${{ steps.bump.outputs.version }}
     - name: Setup NBGV
-      uses: dotnet/nbgv@v0.4.2
+      uses: dotnet/nbgv@705dad19ab067f12f4e9eeaa60812e01edef5d25 # v0.5.2
       id: nbgv
       with:
         setAllVars: true
@@ -70,7 +70,7 @@ jobs:
       env:
         VERSION: ${{ steps.bump.outputs.version }}
     - name: Sign packages with Certum SimplySign
-      uses: glennawatson/actions-common/.github/actions/certum-sign@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/certum-sign@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       env:
         CERTUM_USER_ID: ${{ secrets.CERTUM_USER_ID }}
         CERTUM_OTP_URI: ${{ secrets.CERTUM_OTP_URI }}
@@ -78,13 +78,13 @@ jobs:
       with:
         nuget: 'packages/*.nupkg'
     - name: Upload signed packages
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: signed-nuget
         path: packages/*.nupkg
         if-no-files-found: error
     - name: NuGet login (OIDC trusted publishing)
-      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       id: nuget-login
       with:
         user: ${{ secrets.NUGET_USER }}
@@ -98,7 +98,7 @@ jobs:
     - build
     permissions:
       contents: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@381282a6137c4f3c099ff80d9ee909e5d262998a
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
     with:
       version: ${{ needs.build.outputs.semver2 }}
       tag: ${{ needs.build.outputs.tag }}
