@@ -30,14 +30,14 @@ jobs:
       with:
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         stamp-version: false
         dotnet-versions: |
           11.0.x
           10.0.x
     - name: Compute release version
-      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         bump: ${{ inputs.bump }}
         tag-prefix: ''
@@ -70,7 +70,7 @@ jobs:
       env:
         VERSION: ${{ steps.bump.outputs.version }}
     - name: Sign packages with Certum SimplySign
-      uses: glennawatson/actions-common/.github/actions/certum-sign@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/certum-sign@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       env:
         CERTUM_USER_ID: ${{ secrets.CERTUM_USER_ID }}
         CERTUM_OTP_URI: ${{ secrets.CERTUM_OTP_URI }}
@@ -98,7 +98,7 @@ jobs:
     - build
     permissions:
       contents: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@381282a6137c4f3c099ff80d9ee909e5d262998a
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
     with:
       version: ${{ needs.build.outputs.semver2 }}
       tag: ${{ needs.build.outputs.tag }}
