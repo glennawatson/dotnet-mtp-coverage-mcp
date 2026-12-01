@@ -9,7 +9,7 @@
     <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
 
     <!-- Testing Framework -->
-    <PackageVersion Include="TUnit" Version="1.90.1" />
+    <PackageVersion Include="TUnit" Version="1.90.2" />
 
     <!-- Build Tools -->
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
