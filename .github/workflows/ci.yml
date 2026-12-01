@@ -22,7 +22,7 @@ jobs:
       with:
         fetch-depth: 0
     - name: Setup .NET
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@2125e79bf09dea49223118573fb75c24ea63a507 # main
       with:
         stamp-version: 'false'
         dotnet-versions: |
