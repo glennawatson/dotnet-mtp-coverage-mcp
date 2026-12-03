@@ -11,31 +11,32 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    name: Build and test
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: write
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@fa2734ed6e2a7861ad8fdd23506b22ae6ac4e0bd # main
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      SNYK_ORG_ID: ${{ secrets.SNYK_ORG_ID }}
+    with:
+      solutionFile: UnitTestMcp.slnx
+      uploadCodecov: false
+      dotnetVersions: |
+        10.0.x
+        11.0.x
+
+  # The branch ruleset requires only this check. It waits for every other job and fails when any of them failed or
+  # was cancelled, so skipped jobs count as passing and a new job needs no ruleset change.
+  ci-result:
+    name: ci-result
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions: {}
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        fetch-depth: 0
-    - name: Setup .NET
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@804f9721db60cf942baca54589e93202bcf2ab1c # main
-      with:
-        stamp-version: 'false'
-        dotnet-versions: |
-          10.0.x
-          11.0.x
-    - name: Setup NBGV
-      uses: dotnet/nbgv@705dad19ab067f12f4e9eeaa60812e01edef5d25 # v0.5.2
-      with:
-        setAllVars: true
-    - name: Restore
-      run: dotnet restore src/UnitTestMcp.slnx
-    - name: Build
-      run: dotnet build src/UnitTestMcp.slnx --no-restore --configuration Release
-    - name: Test
-      run: dotnet test --solution UnitTestMcp.slnx --no-build --configuration Release --no-progress
-      working-directory: src
+      - name: Fail when a job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
