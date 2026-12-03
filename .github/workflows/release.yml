@@ -53,18 +53,15 @@ jobs:
       id: nbgv
       with:
         setAllVars: true
-    - name: Restore
-      run: dotnet restore src/UnitTestMcp.slnx -p:Configuration=Release
-      shell: bash
     - name: Build
-      run: dotnet build src/UnitTestMcp.slnx --no-restore --configuration Release -p:Version="$VERSION" -p:PackageVersion="$VERSION"
+      run: dotnet build src/UnitTestMcp.slnx --configuration Release -p:Version="$VERSION" -p:PackageVersion="$VERSION"
       shell: bash
       env:
         VERSION: ${{ steps.bump.outputs.version }}
     - name: Test
-      working-directory: src
-      run: dotnet test --solution UnitTestMcp.slnx --no-build --configuration Release --no-progress
-      shell: bash
+      uses: glennawatson/actions-common/.github/actions/dotnet-test@fa2734ed6e2a7861ad8fdd23506b22ae6ac4e0bd # main
+      with:
+        solution-file: UnitTestMcp.slnx
     - name: Pack
       run: dotnet pack src/UnitTestMcp.slnx --no-build --configuration Release -p:Version="$VERSION" -p:PackageVersion="$VERSION" -o packages
       shell: bash
