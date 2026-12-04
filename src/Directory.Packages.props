@@ -6,7 +6,7 @@
 
   <ItemGroup>
     <!-- MCP Server -->
-    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
 
     <!-- Testing Framework -->
     <PackageVersion Include="TUnit" Version="1.90.3" />
