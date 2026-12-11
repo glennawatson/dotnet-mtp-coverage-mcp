@@ -31,14 +31,14 @@ jobs:
         persist-credentials: false
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@dd5b829e53744a691663344a75759f0a2f0edccb # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
       with:
         stamp-version: false
         dotnet-versions: |
           11.0.x
           10.0.x
     - name: Compute release version
-      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@dd5b829e53744a691663344a75759f0a2f0edccb # main
+      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
       with:
         bump: ${{ inputs.bump }}
         tag-prefix: ''
@@ -59,7 +59,7 @@ jobs:
       env:
         VERSION: ${{ steps.bump.outputs.version }}
     - name: Test
-      uses: glennawatson/actions-common/.github/actions/dotnet-test@dd5b829e53744a691663344a75759f0a2f0edccb # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-test@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
       with:
         solution-file: UnitTestMcp.slnx
     - name: Pack
@@ -68,7 +68,7 @@ jobs:
       env:
         VERSION: ${{ steps.bump.outputs.version }}
     - name: Sign packages with Certum SimplySign
-      uses: glennawatson/actions-common/.github/actions/simplysign@dd5b829e53744a691663344a75759f0a2f0edccb # main
+      uses: glennawatson/actions-common/.github/actions/simplysign@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
       env:
         CERTUM_USER_ID: ${{ secrets.CERTUM_USER_ID }}
         CERTUM_OTP_URI: ${{ secrets.CERTUM_OTP_URI }}
@@ -96,7 +96,7 @@ jobs:
     - build
     permissions:
       contents: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@dd5b829e53744a691663344a75759f0a2f0edccb # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-create-release.yml@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
     with:
       version: ${{ needs.build.outputs.semver2 }}
       tag: ${{ needs.build.outputs.tag }}
